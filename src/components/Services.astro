@@ -9,14 +9,15 @@ import { services } from '../data/services';
       <h2 class="section-title">What I do</h2>
     </div>
     <ul>
-      {services.map((service, index) => (
+      {services.map((service) => (
         <li>
-          <span class="number" aria-hidden="true">
-            {String(index + 1).padStart(2, '0')}
-          </span>
+          <span class="dot" aria-hidden="true" />
           <div class="service">
-            <h3>{service.title}</h3>
-            <p>{service.summary}</p>
+            <div class="heading">
+              <h3>{service.title}</h3>
+              <p class="examples">e.g. {service.examples}</p>
+            </div>
+            <p class="summary">{service.summary}</p>
           </div>
         </li>
       ))}
@@ -34,24 +35,24 @@ import { services } from '../data/services';
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--border-strong);
     flex: 3 1 480px;
     min-width: 0;
   }
 
   li {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 12px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: 8px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 16px 0;
   }
 
-  .number {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    padding-top: 5px;
+  .dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 0.6em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
   }
 
   .service {
@@ -62,15 +63,25 @@ import { services } from '../data/services';
     align-items: baseline;
   }
 
+  .heading {
+    flex: 1 1 220px;
+  }
+
   h3 {
     margin: 0;
-    flex: 1 1 220px;
     font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
-  p {
+  .examples {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .summary {
     margin: 0;
     flex: 2 1 300px;
     color: var(--text-secondary);
