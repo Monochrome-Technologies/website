@@ -16,10 +16,11 @@ You need Node 24 or later.
 ## Checks
 
 - `npm run lint` runs ESLint.
+- `npm run lint:css` runs Stylelint on CSS files and `.astro` style blocks.
 - `npm run format` writes Prettier fixes, and `npm run format:check` only checks.
 - `npm run check` runs `astro check` for types.
 
-CI runs lint, format check, type check and build on every open pull request.
+CI runs both linters, format check, type check and build on every open pull request.
 
 ## Deploy
 
