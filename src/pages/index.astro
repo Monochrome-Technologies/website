@@ -10,13 +10,10 @@ import Services from '../components/Services.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { brandName } from '../site';
+import { brandName, companySummary } from '../site';
 ---
 
-<BaseLayout
-  title={`${brandName} | Software architecture and engineering`}
-  description="Software architecture and engineering for startups, SaaS providers and e-commerce businesses."
->
+<BaseLayout title={`${brandName} | Software architecture and engineering`} description={companySummary}>
   <div class="page">
     <SiteHeader />
     <main>

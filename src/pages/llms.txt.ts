@@ -1,5 +1,5 @@
 import { services } from '../data/services';
-import { brandName, companyName, email, founderName, linkedInUrl, siteUrl, telephoneDisplay } from '../site';
+import { brandName, companySummary, email, linkedInUrl, siteUrl, telephoneDisplay } from '../site';
 
 // Keeps acronyms such as "ERPs" intact when a summary is joined after a colon.
 function lowercaseFirstWord(text: string) {
@@ -8,15 +8,13 @@ function lowercaseFirstWord(text: string) {
 }
 
 export function GET() {
-  const [founderFirstName] = founderName.split(' ');
   const serviceLines = services
     .map((service) => `- ${service.title}: ${lowercaseFirstWord(service.summary)}`)
     .join('\n');
   const body = `# ${brandName}
 
-> ${companyName} builds and maintains software for clients. It does software architecture and engineering for startups, SaaS providers and e-commerce businesses.
+> ${companySummary}
 
-${founderFirstName} has over ten years of experience in e-commerce, infrastructure and SaaS, across agency, in-house and consulting work.
 Clients work directly with the engineer building their project.
 
 ## Services
