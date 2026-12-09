@@ -5,17 +5,17 @@ updated: December 2026
 layout: ../layouts/PolicyLayout.astro
 ---
 
-import { email } from '../site';
+import { companyName, email } from '../site';
 
 # Billing
 
 <p class="prose-updated">Last updated {frontmatter.updated}</p>
 
-How Monochrome Technologies LLC bills for its work.
+How {companyName} bills for its work.
 
 ## Agreements
 
-Monochrome Technologies LLC is a Washington limited liability company.
+{companyName} is a Washington limited liability company.
 
 Each project has a written agreement that sets the scope, price, payment schedule and cancellation terms. Where this page and an agreement differ, the agreement applies.
 

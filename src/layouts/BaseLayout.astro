@@ -5,10 +5,10 @@ import {
   brandName,
   companyName,
   email,
-  foundingDate,
   founderName,
   founderTitle,
   legalName,
+  companySummary,
   linkedInUrl,
   routePath,
   siteUrl,
@@ -54,9 +54,9 @@ const organization = {
   url: homeUrl,
   logo: logoUrl,
   email,
-  description: 'Software architecture and engineering for startups, SaaS providers and e-commerce businesses.',
+  description: companySummary,
   founder: { '@id': founderId },
-  ...withoutEmptyValues({ telephone, foundingDate }),
+  ...withoutEmptyValues({ telephone }),
   ...(hasAddress && { address: { '@type': 'PostalAddress', ...withoutEmptyValues(address) } }),
 };
 

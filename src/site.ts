@@ -19,7 +19,6 @@ export const address = {
 };
 export const telephone = '+1-360-453-7743';
 export const telephoneDisplay = '(360) 453-7743';
-export const foundingDate = '';
 
 export const founderName = 'Connor Abdelnoor';
 export const founderTitle = 'Lead Engineer';
