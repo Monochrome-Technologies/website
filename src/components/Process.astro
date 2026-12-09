@@ -1,0 +1,160 @@
+---
+const steps = [
+  { title: 'Conversation', summary: 'Tell me what you’re working on. Early calls aren’t billed.' },
+  { title: 'Plan', summary: 'I map the data and design the system, then write a scope with an estimate you approve.' },
+  { title: 'Build', summary: 'I build it, with updates from the person writing the code.' },
+  { title: 'Hand-off or support', summary: 'You get the code and the docs. I can stay on for changes and upkeep.' },
+];
+---
+
+<section>
+  <div class="container">
+    <div class="eyebrow">Process</div>
+    <h2 class="section-title">How engagements work</h2>
+    <ol class="track">
+      {steps.map((step) => (
+        <li class="step">
+          <span class="dot" aria-hidden="true">
+            <span class="sun" />
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Grid paper behind the timeline, fading out toward the edges. */
+  section {
+    position: relative;
+    background-color: var(--surface-page);
+    border-bottom: 1px solid var(--border);
+  }
+
+  section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 80%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 80%);
+  }
+
+  .container {
+    position: relative;
+  }
+
+  /* The trail: a glowing horizon line the suns sit on. */
+  .track {
+    position: relative;
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 31px;
+    height: 2px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 4%, #fff 82%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .dot {
+    display: block;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
+  }
+
+  /* Each step is a small retro sun: solid on top, sliced into bands that widen toward the horizon. */
+  .sun {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #fff 0%, #e6e6e6 45%, #8f8f8f 100%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0 50%,
+      transparent 50% 54%,
+      #000 54% 63%,
+      transparent 63% 68%,
+      #000 68% 76%,
+      transparent 76% 82%,
+      #000 82% 88%,
+      transparent 88% 95%,
+      #000 95%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0 50%,
+      transparent 50% 54%,
+      #000 54% 63%,
+      transparent 63% 68%,
+      #000 68% 76%,
+      transparent 76% 82%,
+      #000 82% 88%,
+      transparent 88% 95%,
+      #000 95%
+    );
+  }
+
+  h3 {
+    margin: 20px 0 6px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .track {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-left: 48px;
+    }
+
+    .track::before {
+      left: 15px;
+      right: auto;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(to bottom, #fff 0%, #fff 85%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .dot {
+      position: absolute;
+      left: -48px;
+      top: 0;
+    }
+
+    h3 {
+      margin-top: 4px;
+    }
+  }
+</style>

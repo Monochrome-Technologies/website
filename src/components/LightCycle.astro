@@ -1,0 +1,170 @@
+---
+import { INITIAL_RIDERS, INITIAL_WALL_LENGTH, LANES, wallPlacement } from '../scripts/light-cycle-geometry';
+import type { RiderId } from '../scripts/light-cycle-geometry';
+
+// Rendered at build time so the stage is a complete still frame with JavaScript off or with reduced motion.
+const riders: { id: RiderId; color: string; glow: string }[] = [
+  { id: 'b', color: '#a3a3a3', glow: 'rgba(255,255,255,.45)' },
+  { id: 'a', color: '#fff', glow: 'rgba(255,255,255,.9)' },
+];
+
+const stills = riders.map((rider) => {
+  const { lane, s } = INITIAL_RIDERS[rider.id];
+  const z = LANES[lane];
+  const wall = wallPlacement({ s: s - INITIAL_WALL_LENGTH, z }, { s, z });
+  const bikeStyle = `color:${rider.color};--glow:${rider.glow};--x:${s};--z:${z}`;
+  const wallStyle = `width:${wall.width};transform:${wall.transform}`;
+  return { ...rider, bikeStyle, wallStyle };
+});
+---
+
+<div class="lc-frame" data-light-cycle>
+  <div
+    class="lc-stage"
+    role="img"
+    aria-label="Two points of light racing side by side across a grid, turning at right angles between lanes and leaving solid light walls behind them"
+  >
+    <div class="lc-sky" aria-hidden="true"></div>
+    <div class="lc-horizon" aria-hidden="true"></div>
+    <div class="lc-world" aria-hidden="true">
+      <div class="lc-floor"></div>
+      {stills.map((still) => (
+        <div class="lc-trail" data-trail={still.id}>
+          <div class="lc-seg" style={still.wallStyle} />
+        </div>
+      ))}
+      {stills.map((still) => (
+        <div class="lc-bike" data-bike={still.id} style={still.bikeStyle} />
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startLightCycle } from '../scripts/light-cycle';
+
+  const frame = document.querySelector<HTMLElement>('[data-light-cycle]');
+  if (frame) startLightCycle(frame);
+</script>
+
+<style is:global>
+  .lc-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  /* Camera: a fixed 960x400 stage, scaled to fit. Eye 600px from the screen, horizon at y 150, floor at y 373 on the screen plane. */
+  .lc-stage {
+    /* Fallback fit for when the script has not run: the frame is 4:3, so the cover scale is width / 533.33px. */
+    --k: tan(atan2(100cqw, 533.333px));
+    --ox: -40cqw;
+    --oy: 0px;
+    position: absolute;
+    left: var(--ox, 0px);
+    top: var(--oy, 0px);
+    width: 960px;
+    height: 400px;
+    transform-origin: 0 0;
+    transform: scale(var(--k, 1));
+    perspective: 600px;
+    perspective-origin: 480px 90px;
+  }
+
+  .lc-sky {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 90px;
+    background: radial-gradient(60% 100% at 50% 100%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  }
+
+  .lc-horizon {
+    position: absolute;
+    left: 0;
+    top: 90px;
+    width: 960px;
+    height: 1px;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  }
+
+  .lc-world {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  /* Floor: one flat plane tipped back 90deg; it slides one grid cell and snaps back, so it never repaints. */
+  .lc-floor {
+    position: absolute;
+    left: -3220px;
+    top: 373px;
+    width: 7400px;
+    height: 4000px;
+    transform-origin: 50% 0;
+    transform: translateZ(110px) translateX(calc(var(--fo, 0) * -1px)) rotateX(-90deg);
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px);
+    background-size: 100px 100px;
+    background-position: 0 calc(var(--fz, 0) * 1px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 92%);
+  }
+
+  /* Light walls: translucent glass with a glowing top edge, one panel per straight run, meeting at square corners. */
+  .lc-trail {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translate3d(calc(var(--off, 0) * -1px), 0, calc(var(--cz, 0) * 1px));
+  }
+
+  .lc-seg {
+    position: absolute;
+    left: 480px;
+    top: 343px;
+    width: 0;
+    height: 30px;
+    box-sizing: border-box;
+    transform-origin: 0 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border-top: 1.8px solid #fff;
+    box-shadow: 0 -2px 5px -2px rgba(255, 255, 255, 0.9);
+  }
+
+  .lc-trail[data-trail='b'] .lc-seg {
+    background: rgba(255, 255, 255, 0.1);
+    border-top: 1.6px solid #a3a3a3;
+    box-shadow: 0 -2px 5px -2px rgba(255, 255, 255, 0.45);
+  }
+
+  /* Riders: one glowing dot each, at the head of its light wall. */
+  @property --z {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 840;
+  }
+
+  @property --yaw {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .lc-bike {
+    position: absolute;
+    left: 465px;
+    top: 338px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 14px 3px var(--glow);
+    transform: translate3d(calc(var(--x, 0) * 1px), 0, calc((600 - var(--z)) * 1px));
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+const services = [
+  {
+    title: 'Architecture and planning',
+    summary: 'System design, scoping and technical review before anything gets built.',
+  },
+  { title: 'Web applications', summary: 'Ordering portals, checkout and internal tools.' },
+  { title: 'Integrations', summary: 'ERPs, payment providers and data sync between systems.' },
+  { title: 'Cloud infrastructure', summary: 'Hosting, deploys and monitoring, written as code.' },
+  { title: 'AI integration', summary: 'Assistants, data cleanup and automation built on your own data.' },
+];
+---
+
+<section>
+  <div class="container split">
+    <div class="split-heading">
+      <div class="eyebrow">Services</div>
+      <h2 class="section-title">What I do</h2>
+    </div>
+    <ul>
+      {services.map((service, index) => (
+        <li>
+          <span class="number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div class="service">
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-sunken);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-strong);
+    flex: 3 1 480px;
+    min-width: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .number {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding-top: 5px;
+  }
+
+  .service {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    row-gap: 4px;
+    align-items: baseline;
+  }
+
+  h3 {
+    margin: 0;
+    flex: 1 1 220px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    flex: 2 1 300px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+</style>

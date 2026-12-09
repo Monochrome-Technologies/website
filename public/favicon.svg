@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <style>
+    .mark { color: #1b1d21; }
+    @media (prefers-color-scheme: dark) { .mark { color: #f4f5f6; } }
+  </style>
+  <g class="mark">
+    <rect x="2" y="2" width="44" height="44" rx="9" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M24 3 H37 A8 8 0 0 1 45 11 V37 A8 8 0 0 1 37 45 H24 Z" fill="currentColor"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+---
+const projects = [
+  'Moving phone and email orders online',
+  'Connecting a store to an ERP in real time',
+  'Taking an AI-built prototype to production',
+  'Rebuilding hand-made cloud setups as code',
+  'Syncing data between systems that don’t talk',
+  'Replacing manual checks with monitoring and alerts',
+  'Making deploys reliable, with no downtime',
+  'Speeding up slow pages and checkouts',
+];
+---
+
+<section>
+  <div class="container split">
+    <div class="split-heading">
+      <div class="eyebrow">Work</div>
+      <h2 class="section-title">Typical projects</h2>
+      <p>Drawn from agency, in-house and consulting work.</p>
+    </div>
+    <ul>
+      {projects.map((project) => (
+        <li>{project}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .split-heading p {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 3 1 480px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    column-gap: 32px;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+</style>

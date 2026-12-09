@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/connor.jpg';
+import { founderName, founderTitle, linkedInUrl } from '../site';
+
+const facts = ['Over ten years in e-commerce, infrastructure and SaaS', 'Agency, in-house and consulting'];
+---
+
+<section>
+  <div class="container about">
+    <div>
+      <div class="eyebrow">About</div>
+      <Image src={portrait} alt={founderName} width={104} height={128} densities={[1, 2]} class="portrait" />
+      <h2 class="section-title">{founderName}</h2>
+      <p class="role">{founderTitle}</p>
+      <p class="profile">
+        <a href={linkedInUrl}>LinkedIn</a>
+      </p>
+    </div>
+    <div class="facts">
+      {facts.map((fact) => (
+        <div>{fact}</div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 56px;
+    align-items: start;
+  }
+
+  .about :global(.portrait) {
+    display: block;
+    width: 104px;
+    height: 128px;
+    margin: 0 0 20px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    filter: grayscale(1);
+  }
+
+  .role {
+    margin: 4px 0 16px;
+    color: var(--text-secondary);
+  }
+
+  .profile {
+    margin: 0;
+  }
+
+  .profile a {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .facts {
+    border-top: 1px solid var(--border);
+  }
+
+  .facts div {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+</style>

@@ -1,0 +1,44 @@
+/* ============================================================
+   Monochrome Technologies - Radius, Elevation, Borders, Motion
+   Understated. Small radii, low-spread neutral shadows, quick
+   linear-ish easing. No color in shadows - pure black at low alpha.
+   ============================================================ */
+
+:root {
+  /* ---- Corner radius ---- (crisp, restrained) */
+  --radius-none: 0;
+  --radius-xs: 3px;
+  --radius-sm: 5px; /* inputs, buttons, tags */
+  --radius-md: 8px; /* cards, menus */
+  --radius-lg: 12px; /* large panels, dialogs */
+  --radius-xl: 18px; /* hero / feature blocks */
+  --radius-full: 999px;
+
+  /* ---- Border widths ---- */
+  --bw-hair: 1px;
+  --bw-thick: 1.5px;
+
+  /* ---- Elevation (neutral, cool black shadows) ---- */
+  --shadow-xs: 0 1px 2px rgba(16, 17, 21, 0.06);
+  --shadow-sm: 0 1px 2px rgba(16, 17, 21, 0.06), 0 2px 6px rgba(16, 17, 21, 0.06);
+  --shadow-md: 0 2px 4px rgba(16, 17, 21, 0.05), 0 6px 16px rgba(16, 17, 21, 0.08);
+  --shadow-lg: 0 8px 24px rgba(16, 17, 21, 0.1), 0 2px 6px rgba(16, 17, 21, 0.06);
+  --shadow-xl: 0 20px 48px rgba(16, 17, 21, 0.16), 0 4px 12px rgba(16, 17, 21, 0.08);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /* @kind other */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur-base: 180ms; /* @kind other */
+  --dur-slow: 280ms; /* @kind other */
+}
+
+/* In dark mode shadows are near-useless on dark surfaces; lean on borders. */
+[data-theme='dark'] {
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
