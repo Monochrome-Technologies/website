@@ -1,5 +1,5 @@
 ---
-import { email } from '../site';
+import { email, telephone, telephoneDisplay } from '../site';
 ---
 
 <section>
@@ -12,6 +12,9 @@ import { email } from '../site';
         {email}
       </a>
     </div>
+    <p class="phone">
+      <a href={`tel:${telephone}`}>{telephoneDisplay}</a>
+    </p>
   </div>
 </section>
 
@@ -52,6 +55,16 @@ import { email } from '../site';
     display: flex;
     justify-content: center;
     margin-top: 24px;
+  }
+
+  .phone {
+    margin: 16px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .phone a {
+    color: var(--text-muted);
   }
 
   /* Large secondary button from the design system tokens. */
