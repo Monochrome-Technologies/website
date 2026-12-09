@@ -6,7 +6,9 @@ The only client-side JavaScript is the hero light cycle animation.
 
 ## Develop
 
-You need Node 24 or later.
+The Node version is pinned in `.nvmrc`, and CI reads the same file.
+Run `nvm use` first.
+npm refuses to run under any other major version of Node or npm.
 
 - `npm install` installs dependencies.
 - `npm run dev` starts the dev server.

@@ -36,5 +36,17 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "wrangler": "^4.172.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11",
+      "onFail": "error"
+    }
   }
 }
