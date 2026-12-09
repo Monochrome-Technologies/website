@@ -17,8 +17,6 @@ export const address = {
   postalCode: '',
   addressCountry: 'US',
 };
-export const telephone = '+1-360-453-7743';
-export const telephoneDisplay = '(360) 453-7743';
 
 export const founderName = 'Connor Abdelnoor';
 export const founderTitle = 'Lead Engineer';

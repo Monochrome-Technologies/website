@@ -12,7 +12,6 @@ import {
   linkedInUrl,
   routePath,
   siteUrl,
-  telephone,
 } from '../site';
 
 interface Props {
@@ -56,7 +55,6 @@ const organization = {
   email,
   description: companySummary,
   founder: { '@id': founderId },
-  ...withoutEmptyValues({ telephone }),
   ...(hasAddress && { address: { '@type': 'PostalAddress', ...withoutEmptyValues(address) } }),
 };
 

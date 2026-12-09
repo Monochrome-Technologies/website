@@ -1,5 +1,5 @@
 import { services } from '../data/services';
-import { brandName, companySummary, email, linkedInUrl, siteUrl, telephoneDisplay } from '../site';
+import { brandName, companySummary, email, linkedInUrl, siteUrl } from '../site';
 
 // Keeps acronyms such as "ERPs" intact when a summary is joined after a colon.
 function lowercaseFirstWord(text: string) {
@@ -31,7 +31,6 @@ ${serviceLines}
 ## Contact
 
 - Email: ${email}
-- Phone: ${telephoneDisplay}
 - LinkedIn: ${linkedInUrl}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
