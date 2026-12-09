@@ -59,13 +59,13 @@ const PACE_FALLING_BACK = 0.4 * SPEED;
 const PACE_SURGING = 0.55 * SPEED;
 const PACE_CHANGE_RATE = 1.1 * SPEED;
 const PACE_GAIN = 1.4;
-const NOISE_KNOT_SECONDS = { min: 2, max: 5 };
+const NOISE_KNOT_SECONDS = { min: 1.5, max: 3.5 };
 // Where a rider's noise aims on screen. Riders slow to a halt at the left limit and stop gaining at the right.
 const TARGET_X = { min: -35, max: 128 };
 const TARGET_CENTRE_X = 45;
 const NOISE_SWING_X = 40;
 // The leader aims further forward than the chaser, so the lead only changes when the chaser presses a pass.
-const LEAD_BONUS_X = 32;
+const LEAD_BONUS_X = 22;
 const LEFT_LIMIT_X = -65;
 const RIGHT_LIMIT_X = 135;
 const LIMIT_EASE = 30;
@@ -74,14 +74,18 @@ const LIMIT_EASE = 30;
 const MIN_X_TO_TURN = -35;
 const MIN_X_TO_DODGE = -30;
 
-const DECISION_SECONDS = { min: 0.9, max: 3 };
-const QUIET_SECONDS = { min: 2.5, max: 5 };
-const PUSH = { amount: 55, minSeconds: 2, maxSeconds: 4 };
+const DECISION_SECONDS = { min: 0.6, max: 2 };
+const QUIET_SECONDS = { min: 1.2, max: 2.5 };
+const PUSH = { amount: 70, minSeconds: 2, maxSeconds: 4 };
 const PUSH_EASE = 3;
 const LEAD_CHANGE_DISTANCE = 12;
-const CUT_AFTER_PASS_CHANCE = 0.75;
+const CUT_AFTER_PASS_CHANCE = 0.85;
 const CUT_WAIT_SECONDS = 4;
 const MAX_CUT_LANES = 2;
+// The chaser shadows the leader, answering its lane changes a beat later.
+const FOLLOW_CHANCE = 0.8;
+const FOLLOW_DELAY_SECONDS = { min: 0.3, max: 0.9 };
+const FOLLOW_WAIT_SECONDS = 1.5;
 
 // Safety geometry. The margins are generous so the walls never look touched.
 const MIN_RUN_BETWEEN_TURNS = 70;
@@ -91,8 +95,10 @@ const LANE_CLEARANCE = 50;
 const BODY_LENGTH = 60;
 const BODY_DEPTH = 100;
 const MIN_CUT_GAP = 120;
-const DODGE_DELAY_MAX = 0.1;
-const DODGE_REACH = (SPEED + PACE_SURGING) * DODGE_DELAY_MAX;
+// The victim swerves almost at once, never later than it safely can.
+const DODGE_DELAY_SECONDS = { min: 0.02, max: 0.1 };
+// How close the victim may come to the cutter's new wall before it must be turning.
+const DODGE_CLEARANCE = BODY_LENGTH + 10;
 const EASE_OFF_PACE = 0.15 * SPEED;
 
 // Walls whose far end has scrolled this far left of the stage are no longer needed.
@@ -158,10 +164,11 @@ export class RaceSim {
   time = 0;
 
   private leader: Rider;
-  private nextDecisionAt = 1.2;
+  private nextDecisionAt = 0.4;
   private cut: { cutter: Rider; startAt: number; expiresAt: number } | null = null;
   // The rider who is being cut off. It leaves the lane after a short delay, easing off until then.
   private dodge: { victim: Rider; lane: number; dueAt: number; started: boolean } | null = null;
+  private follow: { follower: Rider; startAt: number; expiresAt: number } | null = null;
 
   constructor(private readonly random: Random = Math.random) {
     this.riders = [this.createRider('a'), this.createRider('b')];
@@ -218,6 +225,7 @@ export class RaceSim {
     this.runDodge();
     this.runSecondTurns();
     this.runCut();
+    this.runFollow();
     this.runDirector();
     this.trackLead();
     this.dropOffscreenWalls();
@@ -335,11 +343,21 @@ export class RaceSim {
       { s0: rider.s, s1: rider.s, z0: Math.min(zFrom, zTo), z1: Math.max(zFrom, zTo) },
       { s0: rider.s, s1: Infinity, z0: zTo, z1: zTo },
     ];
-    const dodge = this.findDodge(other, newWalls);
+    const dodge = this.findDodge(other, newWalls, rider.s);
     return dodge ? { dodge } : null;
   }
 
-  private findDodge(victim: Rider, newWalls: Box[]): Dodge | null {
+  private findDodge(victim: Rider, newWalls: Box[], cutAt: number): Dodge | null {
+    // The cutter stands still along the track while it turns, so only the victim's own speed closes the gap.
+    const victimSpeed = SPEED + Math.max(victim.pace, 0);
+    const safeDelay = (cutAt - victim.s - DODGE_CLEARANCE) / victimSpeed;
+    const delay = clamp(
+      safeDelay,
+      DODGE_DELAY_SECONDS.min,
+      between(this.random, DODGE_DELAY_SECONDS.min, DODGE_DELAY_SECONDS.max),
+    );
+    const reach = victimSpeed * delay;
+
     const candidates: number[] = [];
     for (const distance of [1, 2]) {
       const pair = [victim.lane - distance, victim.lane + distance].filter((lane) => lane >= 0 && lane < LANES.length);
@@ -347,10 +365,10 @@ export class RaceSim {
       candidates.push(...pair);
     }
     const lane = candidates.find((candidate) =>
-      this.pathClear(victim, candidate, victim.s, victim.s + DODGE_REACH, newWalls),
+      this.pathClear(victim, candidate, victim.s, victim.s + reach, newWalls),
     );
     if (lane === undefined) return null;
-    return { lane, delay: between(this.random, 0.02, DODGE_DELAY_MAX) };
+    return { lane, delay };
   }
 
   private canTurn(rider: Rider) {
@@ -411,7 +429,7 @@ export class RaceSim {
     }
     if (this.time < cut.startAt) return;
     if (gap < MIN_CUT_GAP) {
-      this.pushRider(cut.cutter, PUSH.amount);
+      this.pushRider(cut.cutter, PUSH.amount * 1.4);
       this.pushRider(victim, -PUSH.amount / 2);
       return;
     }
@@ -440,12 +458,14 @@ export class RaceSim {
     const leader = this.leader;
     const chaser = this.other(leader);
     const gap = leader.s - chaser.s;
+    const lanesApart = Math.abs(leader.lane - chaser.lane);
     const moves: Array<[number, () => void]> = [
+      [lanesApart >= 2 ? 4 : 0, () => this.moveTowardLeader(chaser)],
       [4, () => this.shiftLane(this.pickRider())],
       [1.2, () => this.doubleShift(this.pickRider())],
-      [gap < 170 ? 3.5 : 1, () => this.overtake(chaser)],
-      [gap >= 40 ? 2.4 : 0, () => this.block(leader)],
-      [2, () => this.goQuiet()],
+      [gap < 170 ? 5 : 1.5, () => this.overtake(chaser)],
+      [gap >= 40 ? 4.5 : 0, () => this.block(leader)],
+      [1, () => this.goQuiet()],
     ];
     this.pickWeighted(moves)();
   }
@@ -469,7 +489,29 @@ export class RaceSim {
     if (preferred) sides.sort((a, b) => preferred(rider.lane + a) - preferred(rider.lane + b));
     else if (this.random() < 0.5) sides.reverse();
     const direction = sides.find((side) => this.tryTurn(rider, rider.lane + side, false));
+    if (direction && rider === this.leader) this.maybeFollow(this.other(rider));
     return direction ?? 0;
+  }
+
+  private maybeFollow(follower: Rider) {
+    if (this.random() >= FOLLOW_CHANCE) return;
+    const startAt = this.time + between(this.random, FOLLOW_DELAY_SECONDS.min, FOLLOW_DELAY_SECONDS.max);
+    this.follow = { follower, startAt, expiresAt: startAt + FOLLOW_WAIT_SECONDS };
+  }
+
+  private runFollow() {
+    const follow = this.follow;
+    if (!follow || this.time < follow.startAt) return;
+    if (this.time > follow.expiresAt || follow.follower === this.leader || this.moveTowardLeader(follow.follower)) {
+      this.follow = null;
+    }
+  }
+
+  // One lane toward the leader, stopping beside its wall rather than behind it.
+  private moveTowardLeader(chaser: Rider) {
+    const leaderLane = this.leader.turn ? this.leader.turn.toLane : this.leader.lane;
+    if (Math.abs(leaderLane - chaser.lane) < 2) return false;
+    return this.tryTurn(chaser, chaser.lane + Math.sign(leaderLane - chaser.lane), false);
   }
 
   private doubleShift(rider: Rider) {
