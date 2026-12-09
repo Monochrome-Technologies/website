@@ -1,5 +1,6 @@
 import { services } from '../data/services';
-import { brandName, companySummary, email, linkedInUrl, siteUrl } from '../site';
+import type { APIContext } from 'astro';
+import { brandName, companySummary, email, linkedInUrl } from '../site';
 
 // Keeps acronyms such as "ERPs" intact when a summary is joined after a colon.
 function lowercaseFirstWord(text: string) {
@@ -7,7 +8,8 @@ function lowercaseFirstWord(text: string) {
   return startsWithAcronym ? text : text.charAt(0).toLowerCase() + text.slice(1);
 }
 
-export function GET() {
+export function GET({ site }: APIContext) {
+  const pageUrl = (path: string) => new URL(path, site).href;
   const serviceLines = services
     .map((service) => `- ${service.title}: ${lowercaseFirstWord(service.summary)}`)
     .join('\n');
@@ -23,10 +25,10 @@ ${serviceLines}
 
 ## Pages
 
-- [Home](${siteUrl}/): services, typical projects, how engagements work, about and FAQ.
-- [Privacy](${siteUrl}/privacy): what the company collects and what happens to it.
-- [AI policy](${siteUrl}/ai-policy): how the company uses AI tools in its work.
-- [Billing](${siteUrl}/billing): payment, refund and dispute terms.
+- [Home](${pageUrl('/')}): services, typical projects, how engagements work, about and FAQ.
+- [Privacy](${pageUrl('/privacy')}): what the company collects and what happens to it.
+- [AI policy](${pageUrl('/ai-policy')}): how the company uses AI tools in its work.
+- [Billing](${pageUrl('/billing')}): payment, refund and dispute terms.
 
 ## Contact
 
