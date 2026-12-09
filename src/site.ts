@@ -6,7 +6,7 @@ export const companyName = 'Monochrome Technologies LLC';
 export const legalName = companyName;
 export const brandName = 'Monochrome Technologies';
 export const audience = 'startups, SaaS providers and e-commerce businesses';
-export const companySummary = `${brandName} builds and maintains software for ${audience}, drawing on over ten years of e-commerce, infrastructure and SaaS work.`;
+export const companySummary = `${companyName} designs, builds and maintains software for ${audience}.`;
 export const metaDescription =
   'Software architecture and engineering for startups, SaaS providers and e-commerce businesses. Over ten years of e-commerce, infrastructure and SaaS work.';
 export const linkedInUrl = 'https://www.linkedin.com/in/connorabdelnoor';

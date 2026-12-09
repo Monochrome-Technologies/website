@@ -1,5 +1,5 @@
 ---
-import { audience, companyName, routePath } from '../site';
+import { companyName, companySummary, routePath } from '../site';
 
 interface Props {
   showHomeLink?: boolean;
@@ -24,9 +24,7 @@ const links = [...homeLinks, ...pageLinks].filter((link) => link.href !== curren
       <span>
         © {year} {companyName}
       </span>
-      <span>
-        {companyName} builds and maintains software for {audience}.
-      </span>
+      <span>{companySummary}</span>
     </div>
     <span class="links">
       {links.map((link) => (

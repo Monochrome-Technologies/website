@@ -1,5 +1,6 @@
 ---
 import { services } from '../data/services';
+import Dot from './Dot.astro';
 ---
 
 <section>
@@ -11,7 +12,7 @@ import { services } from '../data/services';
     <ul>
       {services.map((service) => (
         <li>
-          <span class="dot" aria-hidden="true" />
+          <Dot />
           <div class="service">
             <div class="heading">
               <h3>{service.title}</h3>
@@ -44,15 +45,6 @@ import { services } from '../data/services';
     grid-template-columns: 8px minmax(0, 1fr);
     column-gap: 16px;
     padding: 16px 0;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    margin-top: 0.6em;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
   }
 
   .service {
