@@ -14,7 +14,7 @@ export function GET() {
     .join('\n');
   const body = `# ${brandName}
 
-> ${companyName} is an independent software consultancy. It does software architecture and engineering for startups, SaaS providers and e-commerce businesses.
+> ${companyName} is a software consultancy. It does software architecture and engineering for startups, SaaS providers and e-commerce businesses.
 
 ${founderFirstName} has over ten years of experience in e-commerce, infrastructure and SaaS, across agency, in-house and consulting work.
 Clients work directly with the engineer building their project.
