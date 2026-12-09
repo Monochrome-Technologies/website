@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "astro check",
-    "deploy": "astro build && wrangler pages deploy dist --project-name monochrome-site",
+    "deploy": "astro build && wrangler pages deploy",
     "lint:css": "stylelint \"**/*.{css,astro}\" --allow-empty-input"
   },
   "dependencies": {
