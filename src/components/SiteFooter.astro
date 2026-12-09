@@ -1,19 +1,33 @@
 ---
-import { companyName } from '../site';
+import { companyName, routePath, telephone, telephoneDisplay } from '../site';
 
 interface Props {
-  links: { href: string; label: string }[];
+  showHomeLink?: boolean;
 }
 
-const { links } = Astro.props;
+const { showHomeLink = false } = Astro.props;
 const year = new Date().getFullYear();
+const currentPath = routePath(Astro.url);
+
+const pageLinks = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/ai-policy', label: 'AI policy' },
+  { href: '/billing', label: 'Billing' },
+];
+const homeLinks = showHomeLink ? [{ href: '/', label: 'Home' }] : [];
+const links = [...homeLinks, ...pageLinks].filter((link) => link.href !== currentPath);
 ---
 
 <footer>
   <div class="footer-inner">
-    <span>
-      © {year} {companyName}
-    </span>
+    <div class="identity">
+      <span>
+        © {year} {companyName}
+      </span>
+      <span>
+        {companyName} is an independent software consultancy. <a href={`tel:${telephone}`}>{telephoneDisplay}</a>
+      </span>
+    </div>
     <span class="links">
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
@@ -38,6 +52,12 @@ const year = new Date().getFullYear();
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-muted);
+  }
+
+  .identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .links {

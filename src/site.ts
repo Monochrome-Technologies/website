@@ -7,7 +7,7 @@ export const legalName = companyName;
 export const brandName = 'Monochrome Technologies';
 export const linkedInUrl = 'https://www.linkedin.com/in/connorabdelnoor';
 
-// TODO: Fill these in before launch. Empty values are left out of the structured data.
+// Empty values are left out of the structured data. The address stays empty on purpose: no location is published.
 export const address = {
   streetAddress: '',
   addressLocality: '',
@@ -15,7 +15,8 @@ export const address = {
   postalCode: '',
   addressCountry: 'US',
 };
-export const telephone = '';
+export const telephone = '+1-360-453-7743';
+export const telephoneDisplay = '(360) 453-7743';
 export const foundingDate = '';
 
 export const founderName = 'Connor Abdelnoor';

@@ -11,11 +11,6 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brandName } from '../site';
-
-const footerLinks = [
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/ai-policy', label: 'AI policy' },
-];
 ---
 
 <BaseLayout
@@ -34,6 +29,6 @@ const footerLinks = [
       <Faq />
       <Contact />
     </main>
-    <SiteFooter links={footerLinks} />
+    <SiteFooter />
   </div>
 </BaseLayout>

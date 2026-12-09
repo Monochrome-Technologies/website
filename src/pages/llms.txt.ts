@@ -1,5 +1,5 @@
 import { services } from '../data/services';
-import { brandName, companyName, email, founderName, founderTitle, linkedInUrl, siteUrl } from '../site';
+import { brandName, companyName, email, founderName, linkedInUrl, siteUrl, telephoneDisplay } from '../site';
 
 // Keeps acronyms such as "ERPs" intact when a summary is joined after a colon.
 function lowercaseFirstWord(text: string) {
@@ -14,7 +14,7 @@ export function GET() {
     .join('\n');
   const body = `# ${brandName}
 
-> ${companyName} is a software studio run by ${founderName}, ${founderTitle}. It does software architecture and engineering for startups, SaaS providers and e-commerce businesses.
+> ${companyName} is an independent software consultancy. It does software architecture and engineering for startups, SaaS providers and e-commerce businesses.
 
 ${founderFirstName} has over ten years of experience in e-commerce, infrastructure and SaaS, across agency, in-house and consulting work.
 Clients work directly with the engineer building their project.
@@ -28,10 +28,12 @@ ${serviceLines}
 - [Home](${siteUrl}/): services, typical projects, how engagements work, about and FAQ.
 - [Privacy](${siteUrl}/privacy): what the company collects and what happens to it.
 - [AI policy](${siteUrl}/ai-policy): how the company uses AI tools in its work.
+- [Billing](${siteUrl}/billing): payment, refund and dispute terms.
 
 ## Contact
 
 - Email: ${email}
+- Phone: ${telephoneDisplay}
 - LinkedIn: ${linkedInUrl}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
