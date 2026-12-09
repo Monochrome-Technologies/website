@@ -1,0 +1,51 @@
+---
+import { brandName, email } from '../site';
+import Logo from './Logo.astro';
+
+interface Props {
+  linkLogoHome?: boolean;
+}
+
+const { linkLogoHome = false } = Astro.props;
+---
+
+<div class="header">
+  <div class="header-inner">
+    {linkLogoHome ? (
+      <a href="/" aria-label={`${brandName}, home`} class="logo-link">
+        <Logo />
+      </a>
+    ) : (
+      <Logo />
+    )}
+    <a href={`mailto:${email}`} class="email">
+      {email}
+    </a>
+  </div>
+</div>
+
+<style>
+  .header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo-link {
+    display: block;
+  }
+
+  .email {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+</style>

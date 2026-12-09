@@ -1,0 +1,51 @@
+---
+import { companyName } from '../site';
+
+interface Props {
+  links: { href: string; label: string }[];
+}
+
+const { links } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-inner">
+    <span>
+      © {year} {companyName}
+    </span>
+    <span class="links">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+  }
+
+  a {
+    color: var(--text-muted);
+  }
+</style>

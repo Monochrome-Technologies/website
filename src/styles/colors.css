@@ -1,0 +1,104 @@
+/* ============================================================
+   Monochrome Technologies - Color System
+   A single grayscale ramp powers everything. There is no hue.
+   Emphasis comes from value (light↔dark) and inversion.
+   All text pairings meet WCAG 2.1 AA (≥4.5:1 body, ≥3:1 large/UI).
+   ============================================================ */
+
+:root {
+  /* ---- Base neutral ramp (the whole palette) ---- */
+  --n-0: #ffffff;
+  --n-25: #fafafb;
+  --n-50: #f4f5f6;
+  --n-100: #eaebed;
+  --n-150: #dfe1e4;
+  --n-200: #d1d3d7;
+  --n-300: #b4b7bd;
+  --n-400: #9498a0;
+  --n-500: #71757c;
+  --n-600: #585c63;
+  --n-700: #42454b;
+  --n-800: #2c2e33;
+  --n-900: #1b1d21;
+  --n-950: #101115;
+  --n-1000: #000000;
+
+  /* ---- The one functional hue: reserved for destructive/critical only ---- */
+  --critical: #b42318; /* on white: 6.1:1 */
+  --critical-weak: #fef3f2;
+  --critical-fg: #ffffff;
+
+  /* ============================================================
+     SEMANTIC ALIASES - Light theme (default)
+     ============================================================ */
+
+  /* Surfaces */
+  --surface-page: var(--n-25); /* app/page background */
+  --surface-card: var(--n-0); /* raised card / panel */
+  --surface-sunken: var(--n-50); /* wells, insets, code */
+  --surface-hover: var(--n-50); /* row/list hover */
+  --surface-active: var(--n-100); /* pressed */
+  --surface-overlay: var(--n-0); /* dialogs, menus */
+
+  /* Text */
+  --text-primary: var(--n-900); /* 14.5:1 on card */
+  --text-secondary: var(--n-600); /* 6.7:1 */
+  --text-muted: var(--n-500); /* 4.8:1 */
+  --text-disabled: var(--n-400); /* non-text only */
+  --text-inverse: var(--n-0);
+
+  /* Borders / lines */
+  --border: var(--n-150); /* default hairline */
+  --border-strong: var(--n-300); /* inputs, dividers of note */
+  --border-focus: var(--n-900); /* focus ring color */
+
+  /* Accent = pure inversion. Primary action is near-black in light. */
+  --accent: var(--n-900);
+  --accent-hover: var(--n-950);
+  --accent-active: var(--n-1000);
+  --accent-fg: var(--n-0);
+  --accent-weak: var(--n-100); /* subtle fills / selected bg */
+
+  /* Focus ring */
+  --ring: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--border-focus);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   SEMANTIC ALIASES - Dark theme
+   Applied via [data-theme="dark"]. Values invert; base ramp fixed.
+   ============================================================ */
+
+[data-theme='dark'] {
+  --surface-page: var(--n-950);
+  --surface-card: var(--n-900);
+  --surface-sunken: var(--n-950);
+  --surface-hover: #232529;
+  --surface-active: #2c2e33;
+  --surface-overlay: var(--n-800);
+
+  --text-primary: var(--n-50); /* 15:1 on card */
+  --text-secondary: var(--n-300); /* 8:1 */
+  --text-muted: var(--n-400); /* 5.6:1 */
+  --text-disabled: var(--n-600);
+  --text-inverse: var(--n-950);
+
+  --border: #2a2c31;
+  --border-strong: #3c3f45;
+  --border-focus: var(--n-100);
+
+  --accent: var(--n-50);
+  --accent-hover: var(--n-0);
+  --accent-active: var(--n-0);
+  --accent-fg: var(--n-950);
+  --accent-weak: #232529;
+
+  --critical: #f97066; /* 6:1 on dark card */
+  --critical-weak: #2b1513;
+  --critical-fg: var(--n-950);
+
+  --ring: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--border-focus);
+
+  color-scheme: dark;
+}

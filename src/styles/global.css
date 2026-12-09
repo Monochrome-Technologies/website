@@ -1,0 +1,80 @@
+@import './fonts.css';
+@import './colors.css';
+@import './typography.css';
+@import './spacing.css';
+@import './elevation.css';
+
+body {
+  margin: 0;
+  background: #0b0b0c;
+}
+
+a {
+  color: var(--text-primary);
+}
+
+a:hover {
+  color: var(--text-secondary);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.page {
+  font-family: var(--font-sans);
+  background: var(--surface-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.page--column {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Heading column on the left, content column on the right. */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 56px;
+  row-gap: 28px;
+  align-items: flex-start;
+}
+
+.split-heading {
+  flex: 1 1 220px;
+}
+
+/* Phones: less vertical padding per section. */
+@media (max-width: 600px) {
+  section > .container {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+}
