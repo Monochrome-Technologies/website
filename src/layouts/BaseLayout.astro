@@ -1,6 +1,19 @@
 ---
 import '../styles/global.css';
-import { brandName, companyName, email, founderName, founderTitle, linkedInUrl, routePath, siteUrl } from '../site';
+import {
+  address,
+  brandName,
+  companyName,
+  email,
+  foundingDate,
+  founderName,
+  founderTitle,
+  legalName,
+  linkedInUrl,
+  routePath,
+  siteUrl,
+  telephone,
+} from '../site';
 
 interface Props {
   title: string;
@@ -15,25 +28,50 @@ const shareImageUrl = new URL('/og-image.png', siteUrl).href;
 const shareImageAlt = `${brandName}: software architecture and engineering`;
 
 const homeUrl = new URL('/', siteUrl).href;
-const logoUrl = new URL('/favicon.svg', siteUrl).href;
+const logoUrl = new URL('/logo.png', siteUrl).href;
+const isHomepage = routePath(Astro.url) === '/';
 
 const organizationId = `${siteUrl}/#organization`;
 const founderId = `${siteUrl}/#founder`;
 
+const websiteId = `${siteUrl}/#website`;
+
+function withoutEmptyValues(fields: Record<string, string>) {
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== ''));
+}
+
+// The country is pre-filled, so an address only counts once a street, city, region or postcode is set.
+const { streetAddress, addressLocality, addressRegion, postalCode } = address;
+const hasAddress =
+  Object.keys(withoutEmptyValues({ streetAddress, addressLocality, addressRegion, postalCode })).length > 0;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: companyName,
+  legalName,
+  alternateName: brandName,
+  url: homeUrl,
+  logo: logoUrl,
+  email,
+  description: 'Software architecture and engineering for startups, SaaS providers and e-commerce businesses.',
+  founder: { '@id': founderId },
+  ...withoutEmptyValues({ telephone, foundingDate }),
+  ...(hasAddress && { address: { '@type': 'PostalAddress', ...withoutEmptyValues(address) } }),
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: brandName,
+  url: homeUrl,
+  publisher: { '@id': organizationId },
+};
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': organizationId,
-      name: companyName,
-      alternateName: brandName,
-      url: homeUrl,
-      logo: logoUrl,
-      email,
-      description: 'Software architecture and engineering for startups, SaaS providers and e-commerce businesses.',
-      founder: { '@id': founderId },
-    },
+    organization,
     {
       '@type': 'Person',
       '@id': founderId,
@@ -42,6 +80,7 @@ const structuredData = {
       sameAs: [linkedInUrl],
       worksFor: { '@id': organizationId },
     },
+    ...(isHomepage ? [website] : []),
   ],
 };
 
@@ -58,7 +97,9 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />

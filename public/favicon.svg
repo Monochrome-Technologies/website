@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <style>
-    .mark { color: #1b1d21; }
-    @media (prefers-color-scheme: dark) { .mark { color: #f4f5f6; } }
-  </style>
-  <g class="mark">
-    <rect x="2" y="2" width="44" height="44" rx="9" stroke="currentColor" stroke-width="2.5"/>
-    <path d="M24 3 H37 A8 8 0 0 1 45 11 V37 A8 8 0 0 1 37 45 H24 Z" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Monochrome Technologies">
+  <defs><clipPath id="mt-inner"><rect x="3.5" y="3.5" width="41" height="41" rx="7.5"/></clipPath></defs>
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#ffffff"/>
+  <g clip-path="url(#mt-inner)">
+    <rect x="3.5" y="3.5" width="13.667" height="41" fill="#161617"/>
+    <rect x="17.167" y="3.5" width="13.667" height="41" fill="#8f8f8f"/>
   </g>
 </svg>
