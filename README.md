@@ -42,10 +42,15 @@ Add two repository secrets for CI:
 - `CLOUDFLARE_API_TOKEN`: a token with the Cloudflare Pages edit permission.
 - `CLOUDFLARE_ACCOUNT_ID`: the account that owns the Pages project.
 
-After the domain is on Cloudflare, change two zone settings in the dashboard:
+After the domain is on Cloudflare, change these settings in the dashboard:
 
 - Turn off AI crawler blocking, so AI tools can read the site.
 - Turn off Email Address Obfuscation under Scrape Shield. When it is on, Cloudflare rewrites `mailto:` links and adds a script, so crawlers see a placeholder instead of the email.
+- Redirect `www` to the bare domain.
+- Turn on Always Use HTTPS.
+
+Then register the site in Google Search Console and Bing Webmaster Tools.
+Submit `/sitemap-index.xml` as the sitemap in both.
 
 ### Deploying
 
