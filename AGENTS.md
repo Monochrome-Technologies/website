@@ -6,8 +6,9 @@ This repo is public.
 
 ## Commands
 
+- Run `nvm use` first. npm refuses to run under any Node version but the one in `.nvmrc`.
 - `npm run dev` starts the dev server.
-- `npm run lint`, `npm run format:check`, `npm run check` and `npm run build` are the checks CI runs.
+- `npm run lint`, `npm run lint:css`, `npm run format:check`, `npm run check` and `npm run build` are the checks CI runs.
 - `npm run deploy` deploys to Cloudflare Pages. Do not run it unless asked.
 
 There are no tests, by design.
