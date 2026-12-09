@@ -19,7 +19,7 @@ You need Node 24 or later.
 - `npm run format` writes Prettier fixes, and `npm run format:check` only checks.
 - `npm run check` runs `astro check` for types.
 
-CI runs lint, format check, type check and build on every pull request and every push to `main`.
+CI runs lint, format check, type check and build on every open pull request.
 
 ## Deploy
 
@@ -46,7 +46,8 @@ After the domain is on Cloudflare, change two zone settings in the dashboard:
 
 ### Deploying
 
-CI deploys to production on every push to `main`.
+The Deploy workflow builds and deploys to production on every push to `main`.
+It does not rerun the checks, so merge through pull requests.
 
 To deploy by hand, run `npx wrangler login` once, then `npm run deploy`.
 It refuses to run with uncommitted changes, runs all the checks, builds, and deploys.
