@@ -50,7 +50,7 @@ The Deploy workflow builds and deploys to production on every push to `main`.
 It does not rerun the checks, so merge through pull requests.
 
 To deploy by hand, run `npx wrangler login` once, then `npm run deploy`.
-It refuses to run with uncommitted changes, runs all the checks, builds, and deploys.
+It builds the site and deploys `dist/`, including any uncommitted changes.
 Deploying from a branch other than `main` creates a preview URL, not a production deploy.
 
 The footer year is set at build time, so deploy once in January to update it.
