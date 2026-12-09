@@ -25,7 +25,7 @@ ${serviceLines}
 
 ## Pages
 
-- [Home](${pageUrl('/')}): services, typical projects, how engagements work, about and FAQ.
+- [Home](${pageUrl('/')}): services, how engagements work, about and FAQ.
 - [Privacy](${pageUrl('/privacy')}): what the company collects and what happens to it.
 - [AI policy](${pageUrl('/ai-policy')}): how the company uses AI tools in its work.
 - [Billing](${pageUrl('/billing')}): payment, refund and dispute terms.
