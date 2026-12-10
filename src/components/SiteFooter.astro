@@ -1,5 +1,5 @@
 ---
-import { companyName, companySummary, routePath } from '../site';
+import { companyName, routePath } from '../site';
 
 interface Props {
   showHomeLink?: boolean;
@@ -20,12 +20,9 @@ const links = [...homeLinks, ...pageLinks].filter((link) => link.href !== curren
 
 <footer>
   <div class="footer-inner">
-    <div class="identity">
-      <span>
-        © {year} {companyName}
-      </span>
-      <span>{companySummary}</span>
-    </div>
+    <span>
+      © {year} {companyName}
+    </span>
     <span class="links">
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
@@ -50,12 +47,6 @@ const links = [...homeLinks, ...pageLinks].filter((link) => link.href !== curren
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-muted);
-  }
-
-  .identity {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
   }
 
   .links {
