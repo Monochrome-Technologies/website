@@ -1,5 +1,5 @@
-// Contact email (still a placeholder) and domain. Change them here and every page picks them up.
-export const email = 'hello@monochrome.studio';
+// Contact email and domain. Change them here and every page picks them up.
+export const email = 'hello@monochrometechnologies.com';
 export const siteUrl = 'https://monochrometechnologies.com';
 
 export const companyName = 'Monochrome Technologies LLC';

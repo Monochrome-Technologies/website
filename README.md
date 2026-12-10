@@ -63,10 +63,9 @@ Deploying from a branch other than `main` creates a preview URL, not a productio
 
 The footer year is set at build time, so deploy once in January to update it.
 
-## Placeholders
+## Domain and email
 
-The email `hello@monochrome.studio` is a placeholder.
-Change it in `src/site.ts`, next to the domain, which feeds every page, the sitemap, `robots.txt` and `llms.txt`.
+The domain and contact email live in `src/site.ts`, which feeds every page, the sitemap, `robots.txt` and `llms.txt`.
 
 ## License
 
