@@ -5,14 +5,12 @@ import {
   brandName,
   companyName,
   email,
-  foundingDate,
   founderName,
   founderTitle,
   legalName,
+  companySummary,
   linkedInUrl,
   routePath,
-  siteUrl,
-  telephone,
 } from '../site';
 
 interface Props {
@@ -23,18 +21,19 @@ interface Props {
 
 const { title, description, noindex = false } = Astro.props;
 
-const canonicalUrl = new URL(routePath(Astro.url), siteUrl).href;
-const shareImageUrl = new URL('/og-image.png', siteUrl).href;
+// `site` in astro.config comes from siteUrl in src/site.ts, so it is always set.
+const site = Astro.site!;
+const canonicalUrl = new URL(routePath(Astro.url), site).href;
+const shareImageUrl = new URL('/og-image.png', site).href;
 const shareImageAlt = `${brandName}: software architecture and engineering`;
 
-const homeUrl = new URL('/', siteUrl).href;
-const logoUrl = new URL('/logo.png', siteUrl).href;
+const homeUrl = new URL('/', site).href;
+const logoUrl = new URL('/logo.png', site).href;
 const isHomepage = routePath(Astro.url) === '/';
 
-const organizationId = `${siteUrl}/#organization`;
-const founderId = `${siteUrl}/#founder`;
-
-const websiteId = `${siteUrl}/#website`;
+const organizationId = new URL('/#organization', site).href;
+const founderId = new URL('/#founder', site).href;
+const websiteId = new URL('/#website', site).href;
 
 function withoutEmptyValues(fields: Record<string, string>) {
   return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== ''));
@@ -54,9 +53,8 @@ const organization = {
   url: homeUrl,
   logo: logoUrl,
   email,
-  description: 'Software architecture and engineering for startups, SaaS providers and e-commerce businesses.',
+  description: companySummary,
   founder: { '@id': founderId },
-  ...withoutEmptyValues({ telephone, foundingDate }),
   ...(hasAddress && { address: { '@type': 'PostalAddress', ...withoutEmptyValues(address) } }),
 };
 

@@ -3,11 +3,6 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brandName } from '../site';
-
-const footerLinks = [
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/ai-policy', label: 'AI policy' },
-];
 ---
 
 <BaseLayout title={`Page not found | ${brandName}`} description="This page does not exist." noindex>
@@ -19,7 +14,7 @@ const footerLinks = [
         <a href="/">Back to the homepage</a>
       </div>
     </main>
-    <SiteFooter links={footerLinks} />
+    <SiteFooter />
   </div>
 </BaseLayout>
 

@@ -9,7 +9,7 @@ interface Props {
 const { linkLogoHome = false } = Astro.props;
 ---
 
-<div class="header">
+<header>
   <div class="header-inner">
     {linkLogoHome ? (
       <a href="/" aria-label={`${brandName}, home`} class="logo-link">
@@ -22,10 +22,10 @@ const { linkLogoHome = false } = Astro.props;
       {email}
     </a>
   </div>
-</div>
+</header>
 
 <style>
-  .header {
+  header {
     border-bottom: 1px solid var(--border);
   }
 

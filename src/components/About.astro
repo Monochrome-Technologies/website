@@ -2,8 +2,14 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/connor.jpg';
 import { founderName, founderTitle, linkedInUrl } from '../site';
+import Dot from './Dot.astro';
 
-const facts = ['Over ten years in e-commerce, infrastructure and SaaS', 'Agency, in-house and consulting'];
+const facts = [
+  'Over ten years building software, most of it for e-commerce',
+  'Best for online stores, SaaS products and internal tools',
+  'Background across agency, in-house and consulting work',
+  'Based in the US, working remotely',
+];
 ---
 
 <section>
@@ -17,11 +23,14 @@ const facts = ['Over ten years in e-commerce, infrastructure and SaaS', 'Agency,
         <a href={linkedInUrl}>LinkedIn</a>
       </p>
     </div>
-    <div class="facts">
+    <ul class="facts">
       {facts.map((fact) => (
-        <div>{fact}</div>
+        <li>
+          <Dot />
+          {fact}
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -63,12 +72,16 @@ const facts = ['Over ten years in e-commerce, infrastructure and SaaS', 'Agency,
   }
 
   .facts {
-    border-top: 1px solid var(--border);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .facts div {
+  .facts li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    column-gap: 16px;
     padding: 12px 0;
-    border-bottom: 1px solid var(--border);
     color: var(--text-secondary);
   }
 </style>

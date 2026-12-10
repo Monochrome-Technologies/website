@@ -5,9 +5,12 @@ export const siteUrl = 'https://monochrome.studio';
 export const companyName = 'Monochrome Technologies LLC';
 export const legalName = companyName;
 export const brandName = 'Monochrome Technologies';
+export const audience = 'startups, SaaS providers and e-commerce businesses';
+export const companySummary = `${companyName} designs, builds and maintains software for ${audience}.`;
+export const metaDescription = `Software architecture and engineering for ${audience}. Over ten years of e-commerce, infrastructure and SaaS work.`;
 export const linkedInUrl = 'https://www.linkedin.com/in/connorabdelnoor';
 
-// TODO: Fill these in before launch. Empty values are left out of the structured data.
+// Empty values are left out of the structured data. The address stays empty on purpose: no location is published.
 export const address = {
   streetAddress: '',
   addressLocality: '',
@@ -15,8 +18,6 @@ export const address = {
   postalCode: '',
   addressCountry: 'US',
 };
-export const telephone = '';
-export const foundingDate = '';
 
 export const founderName = 'Connor Abdelnoor';
 export const founderTitle = 'Lead Engineer';

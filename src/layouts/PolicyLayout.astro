@@ -1,7 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { brandName, routePath } from '../site';
+import { brandName } from '../site';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -9,12 +9,6 @@ interface Props {
 }
 
 const { frontmatter } = Astro.props;
-
-const footerLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/ai-policy', label: 'AI policy' },
-].filter((link) => link.href !== routePath(Astro.url));
 ---
 
 <BaseLayout title={`${frontmatter.title} | ${brandName}`} description={frontmatter.description}>
@@ -25,7 +19,7 @@ const footerLinks = [
         <slot />
       </article>
     </main>
-    <SiteFooter links={footerLinks} />
+    <SiteFooter showHomeLink />
   </div>
 </BaseLayout>
 
