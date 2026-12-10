@@ -1,4 +1,4 @@
-https://:project.pages.dev/*
+https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
 /_astro/*

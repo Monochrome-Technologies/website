@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "astro check",
-    "deploy": "astro build && wrangler pages deploy",
+    "deploy": "astro build && wrangler deploy",
     "lint:css": "stylelint \"**/*.{css,astro}\" --allow-empty-input"
   },
   "dependencies": {

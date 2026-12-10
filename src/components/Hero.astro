@@ -1,12 +1,19 @@
 ---
 import LightCycle from './LightCycle.astro';
 import { audience } from '../site';
+
+// The h1 keeps "e-commerce" on one line; the shared string stays plain text for meta tags and JSON-LD.
+const [beforeEcommerce, afterEcommerce] = audience.split('e-commerce');
 ---
 
 <section>
   <div class="container hero">
     <div>
-      <h1>Software architecture and engineering for {audience}.</h1>
+      <h1>
+        Software architecture and engineering for {beforeEcommerce}
+        <span class="nowrap">e-commerce</span>
+        {afterEcommerce}.
+      </h1>
     </div>
     <div class="graphic">
       <LightCycle />
@@ -109,5 +116,9 @@ import { audience } from '../site';
       width: 100%;
       margin: 8px 0 0;
     }
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 </style>
