@@ -6,32 +6,42 @@
     </div>
     <div class="questions">
       <details>
-        <summary>How do you price a project?</summary>
+        <summary>
+          <span>How do you price a project?</span>
+        </summary>
         <p>
-          Every project starts with a statement of work and an estimate, so you can see the size of the work before
-          anything is billed.
+          Every project starts with a statement of work and an estimate, so you can see the size of the work before the
+          build starts.
         </p>
       </details>
       <details>
-        <summary>Who owns the work?</summary>
+        <summary>
+          <span>Who owns the work?</span>
+        </summary>
         <p>You do. The code, the documentation and your data are yours, so you can keep building with or without me.</p>
       </details>
       <details>
-        <summary>Will I be working with you directly?</summary>
+        <summary>
+          <span>Will I be working with you directly?</span>
+        </summary>
         <p>
           Yes. It’s just me, on every step from discovery to launch. I work with AI coding agents to move faster, but
           the decisions are mine.
         </p>
       </details>
       <details>
-        <summary>Can you work with my team or agency?</summary>
+        <summary>
+          <span>Can you work with my team or agency?</span>
+        </summary>
         <p>
           Yes. I’ve spent years on both sides: on in-house teams, and as the engineer on an agency’s client work. I’ll
           review code, add capacity, or lead the build.
         </p>
       </details>
       <details>
-        <summary>What do you build with?</summary>
+        <summary>
+          <span>What do you build with?</span>
+        </summary>
         <p>
           Adobe Commerce (Magento) for most of my career, plus custom applications in TypeScript, PHP and Python. I’ve
           dug deep into integrations, search, workflow automation and hosting on AWS and Cloudflare, and more recently
@@ -39,7 +49,9 @@
         </p>
       </details>
       <details>
-        <summary>Do you use AI?</summary>
+        <summary>
+          <span>Do you use AI?</span>
+        </summary>
         <p>
           Yes, every day, with clear rules on client data. The <a href="/ai-policy">AI policy</a> has the details.
         </p>
@@ -55,13 +67,8 @@
   }
 
   .questions {
-    border-top: 1px solid var(--border-strong);
     flex: 3 1 480px;
     min-width: 0;
-  }
-
-  details {
-    border-bottom: 1px solid var(--border);
   }
 
   summary {
@@ -70,6 +77,10 @@
     font-size: 1.0625rem;
     font-weight: 600;
     letter-spacing: -0.01em;
+  }
+
+  summary span {
+    margin-left: 8px;
   }
 
   p {
