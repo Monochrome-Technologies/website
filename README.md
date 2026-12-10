@@ -65,8 +65,8 @@ The footer year is set at build time, so deploy once in January to update it.
 
 ## Placeholders
 
-The email `hello@monochrome.studio` and the domain `monochrome.studio` are placeholders.
-Change them in `src/site.ts`, which feeds every page, the sitemap, `robots.txt` and `llms.txt`.
+The email `hello@monochrome.studio` is a placeholder.
+Change it in `src/site.ts`, next to the domain, which feeds every page, the sitemap, `robots.txt` and `llms.txt`.
 
 ## License
 
