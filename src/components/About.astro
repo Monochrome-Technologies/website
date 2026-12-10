@@ -2,35 +2,26 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/connor.jpg';
 import { founderName, founderTitle, linkedInUrl } from '../site';
-import Dot from './Dot.astro';
 
-const facts = [
-  'Over ten years building software, most of it for e-commerce',
-  'Best for online stores, SaaS products and internal tools',
-  'Background across agency, in-house and consulting work',
-  'Based in the US, working remotely',
-];
+const details = ['Agency, in-house and consulting experience', 'US, remote'];
 ---
 
 <section>
-  <div class="container about">
-    <div>
-      <div class="eyebrow">About</div>
+  <div class="container">
+    <div class="eyebrow">About</div>
+    <div class="profile">
       <Image src={portrait} alt={founderName} width={104} height={128} densities={[1, 2]} class="portrait" />
-      <h2 class="section-title">{founderName}</h2>
-      <p class="role">{founderTitle}</p>
-      <p class="profile">
-        <a href={linkedInUrl}>LinkedIn</a>
-      </p>
+      <div class="text">
+        <h2 class="section-title">{founderName}</h2>
+        <p class="summary">{founderTitle} · Over ten years building software, most of it for e-commerce</p>
+        <p class="details">
+          {details.map((item) => (
+            <span>{item}</span>
+          ))}
+          <a href={linkedInUrl}>LinkedIn</a>
+        </p>
+      </div>
     </div>
-    <ul class="facts">
-      {facts.map((fact) => (
-        <li>
-          <Dot />
-          {fact}
-        </li>
-      ))}
-    </ul>
   </div>
 </section>
 
@@ -39,49 +30,60 @@ const facts = [
     border-bottom: 1px solid var(--border);
   }
 
-  .about {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 56px;
-    align-items: start;
+  .eyebrow {
+    margin-bottom: 20px;
   }
 
-  .about :global(.portrait) {
+  .profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .profile :global(.portrait) {
     display: block;
     width: 104px;
     height: 128px;
-    margin: 0 0 20px;
     border-radius: 12px;
     object-fit: cover;
     border: 1px solid var(--border-strong);
     filter: grayscale(1);
   }
 
-  .role {
-    margin: 4px 0 16px;
-    color: var(--text-secondary);
+  .text {
+    flex: 1 1 320px;
   }
 
-  .profile {
+  .text h2 {
     margin: 0;
   }
 
-  .profile a {
+  .summary {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .details {
+    margin: 14px 0 0;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
   }
 
-  .facts {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* Separators are drawn in CSS so screen readers skip them and markup whitespace can't widen the gap. */
+  .details > * + *::before {
+    content: '/' / '';
+    margin: 0 10px;
+    color: var(--text-muted);
   }
 
-  .facts li {
-    display: grid;
-    grid-template-columns: 8px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 12px 0;
-    color: var(--text-secondary);
+  .details a {
+    color: var(--text-primary);
   }
 </style>
