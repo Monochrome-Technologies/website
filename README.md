@@ -2,7 +2,7 @@
 
 The marketing site for Monochrome Technologies LLC.
 It is a static site built with Astro and hosted on Cloudflare Workers as static assets.
-The only client-side JavaScript is the hero light cycle animation.
+The only client-side JavaScript is the hero light cycle animation, plus the Cloudflare Web Analytics beacon that Cloudflare adds when it serves the site.
 
 ## Develop
 

@@ -23,7 +23,7 @@ There are no tests, by design.
 ## Pages
 
 - Pages must work without JavaScript. Every piece of text must be in the HTML at build time.
-- The only client-side JavaScript is the light cycle animation. Ask before adding more.
+- The only client-side JavaScript is the light cycle animation, plus the Cloudflare Web Analytics beacon that Cloudflare injects. The CSP in `public/_headers` allows it. Ask before adding more.
 - Respect `prefers-reduced-motion`.
 - Keep the site readable for search engines and AI tools: semantic HTML, one `h1` per page, a `main` landmark, and accurate meta tags and JSON-LD.
 
